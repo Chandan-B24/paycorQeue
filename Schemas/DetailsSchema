@@ -1,0 +1,35 @@
+{
+  "id": "wxKCVNLbFTfndqAoPXtBO",
+  "name": "DetailsSchema",
+  "content": {
+    "type": "json-schema",
+    "destination": "source",
+    "content": {
+      "$schema": "https://json-schema.org/draft-07/schema",
+      "title": "DetailsSchema",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "userName": {
+          "type": "string"
+        },
+        "userEmail": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "userId",
+        "userName",
+        "userEmail"
+      ]
+    },
+    "name": "DetailsSchema",
+    "schemaSource": "file"
+  },
+  "appId": "vUumwlDmLWdYNWOgClHzP",
+  "folderId": "nUujGPMHLAlFkTnqHSVRS",
+  "itemType": "appSchemas",
+  "gitEnabled": true
+}

@@ -1,0 +1,188 @@
+{
+  "folderId": "MCJUhTbFvlZczegdEZXtC",
+  "appId": "vUumwlDmLWdYNWOgClHzP",
+  "id": "bdQwukbhWvYClHhITijgM",
+  "name": "Pubsub Trigger",
+  "type": "ORCHESTRATION",
+  "itemType": "workflow",
+  "version": "0.0.1",
+  "steps": [
+    {
+      "id": "FLXiVFbiUTSEuFYTdkmdQ",
+      "stepName": "End",
+      "stepType": "END",
+      "icon": "",
+      "indicator": "",
+      "description": "",
+      "deletable": true,
+      "config": {
+        "activityType": "END",
+        "activityName": "End",
+        "activityGroup": "Common",
+        "name": "End",
+        "sourceSchemas": [
+          "WsNImggUOmnEMhulPrXoB",
+          "vqffvmUzddJKTfcoQttWb"
+        ]
+      }
+    },
+    {
+      "id": "vqffvmUzddJKTfcoQttWb",
+      "stepName": "RESTService",
+      "stepType": "EVENT_SOURCE",
+      "icon": "",
+      "indicator": "",
+      "description": "",
+      "deletable": true,
+      "config": {
+        "activityName": "RESTService",
+        "activityGroup": "HTTP",
+        "activityType": "EVENT_SOURCE",
+        "output": "QLabghiXxsnFbLVgJmOch",
+        "name": "RESTService",
+        "description": "",
+        "path": "/topicTest",
+        "method": [
+          "POST"
+        ],
+        "allowedMediaTypes": [
+          "application/json"
+        ],
+        "headers": [],
+        "queryParams": [],
+        "pathParams": [],
+        "showHttpFormSelectionPanel": false,
+        "sourceSchemas": []
+      },
+      "activityCluster": null
+    },
+    {
+      "id": "WsNImggUOmnEMhulPrXoB",
+      "stepName": "SendMessage",
+      "stepType": "SIMPLE",
+      "icon": "",
+      "indicator": "",
+      "description": "",
+      "deletable": true,
+      "config": {
+        "activityName": "SendMessage",
+        "activityGroup": "IntegrationPatterns",
+        "activityType": "SIMPLE",
+        "name": "SendMessage",
+        "description": "",
+        "destinationType": "TOPIC",
+        "channelName": "messaging.topic.test",
+        "isCustomType": true,
+        "executeAsActivity": "ASBSendMessage",
+        "executeAsActivityGroup": "AzureServiceBus",
+        "sourceSchemas": [
+          "vqffvmUzddJKTfcoQttWb"
+        ],
+        "targetSchema": "QLabghiXxsnFbLVgJmOch"
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "id": "mPMDapduZufFzfKqkRosE",
+      "from": "vqffvmUzddJKTfcoQttWb",
+      "to": "WsNImggUOmnEMhulPrXoB",
+      "handleMap": {
+        "source": "vqffvmUzddJKTfcoQttWb_1",
+        "target": "WsNImggUOmnEMhulPrXoB_1"
+      },
+      "name": "",
+      "description": "",
+      "type": "DEFAULT",
+      "lineType": "step",
+      "lineColor": "#8c8c8c"
+    },
+    {
+      "id": "MTPzKZWJwiSoNLZXcsOmY",
+      "from": "WsNImggUOmnEMhulPrXoB",
+      "to": "FLXiVFbiUTSEuFYTdkmdQ",
+      "handleMap": {
+        "source": "WsNImggUOmnEMhulPrXoB_2",
+        "target": "FLXiVFbiUTSEuFYTdkmdQ_1"
+      },
+      "name": "",
+      "description": "",
+      "type": "DEFAULT",
+      "lineType": "step",
+      "lineColor": "#8c8c8c"
+    }
+  ],
+  "diagram": {
+    "FLXiVFbiUTSEuFYTdkmdQ": {
+      "x": 512,
+      "y": 48,
+      "handles": [
+        {
+          "type": "source",
+          "position": "left",
+          "id": "FLXiVFbiUTSEuFYTdkmdQ_1"
+        }
+      ],
+      "sourcePosition": null,
+      "targetPosition": "left"
+    },
+    "vqffvmUzddJKTfcoQttWb": {
+      "x": 16,
+      "y": 48,
+      "handles": [
+        {
+          "type": "source",
+          "position": "right",
+          "id": "vqffvmUzddJKTfcoQttWb_1"
+        }
+      ],
+      "sourcePosition": "right",
+      "targetPosition": null
+    },
+    "WsNImggUOmnEMhulPrXoB": {
+      "x": 240,
+      "y": 48,
+      "handles": [
+        {
+          "type": "target",
+          "position": "left",
+          "id": "WsNImggUOmnEMhulPrXoB_1"
+        },
+        {
+          "type": "source",
+          "position": "right",
+          "id": "WsNImggUOmnEMhulPrXoB_2"
+        }
+      ],
+      "sourcePosition": "right",
+      "targetPosition": "left"
+    }
+  },
+  "notes": [],
+  "mappings": {
+    "WsNImggUOmnEMhulPrXoB": {
+      "metaInfo": {
+        "id": "WsNImggUOmnEMhulPrXoB",
+        "versionInfo": {
+          "version": "1.0.0"
+        },
+        "name": "SendMessage",
+        "description": ""
+      },
+      "mappings": {
+        "SendMessage": {
+          "body": {
+            "userId": "$.RESTService.body.userId",
+            "userName": "$.RESTService.body.userName",
+            "userEmail": "$.RESTService.body.userEmail"
+          }
+        }
+      },
+      "attributes": {}
+    }
+  },
+  "config": {
+    "name": "Pubsub Trigger"
+  },
+  "workflowName": "Pubsub Trigger"
+}

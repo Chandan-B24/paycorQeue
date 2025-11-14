@@ -1,0 +1,198 @@
+{
+  "folderId": "MCJUhTbFvlZczegdEZXtC",
+  "appId": "vUumwlDmLWdYNWOgClHzP",
+  "id": "RYYjXDGvhQeIeHmsaeZzW",
+  "name": "Receive Message",
+  "type": "ORCHESTRATION",
+  "itemType": "workflow",
+  "version": "0.0.1",
+  "steps": [
+    {
+      "id": "DqAMxduybKdHZZMKfCWqy",
+      "stepName": "ReceiveMessage",
+      "stepType": "EVENT_SOURCE",
+      "icon": "",
+      "indicator": "",
+      "description": "",
+      "deletable": true,
+      "config": {
+        "activityName": "ReceiveMessage",
+        "activityGroup": "IntegrationPatterns",
+        "activityType": "EVENT_SOURCE",
+        "name": "ReceiveMessage",
+        "description": "",
+        "destinationType": "QUEUE",
+        "queueName": "test.message.dev",
+        "autoAcknowledge": true,
+        "output": "QLabghiXxsnFbLVgJmOch",
+        "onError": "Discard",
+        "redeliveryAttempts": 1,
+        "maxMessageRate": 100,
+        "maxOutstandingMessages": 10,
+        "maxFailedMessages": 5,
+        "resetTimeout": 60,
+        "properties": [],
+        "sourceSchemas": []
+      },
+      "activityCluster": null
+    },
+    {
+      "id": "FHumdFONeeuPVcwbHHkin",
+      "stepName": "End",
+      "stepType": "END",
+      "icon": "",
+      "indicator": "",
+      "description": "",
+      "deletable": true,
+      "config": {
+        "activityName": "End",
+        "activityGroup": "Common",
+        "activityType": "END",
+        "name": "End",
+        "sourceSchemas": [
+          "WumjfszIZOMmYlBIbHIFJ",
+          "DqAMxduybKdHZZMKfCWqy"
+        ],
+        "targetSchema": "QLabghiXxsnFbLVgJmOch"
+      }
+    },
+    {
+      "id": "WumjfszIZOMmYlBIbHIFJ",
+      "stepName": "Mapper",
+      "stepType": "SIMPLE",
+      "icon": "",
+      "indicator": "",
+      "description": "",
+      "deletable": true,
+      "config": {
+        "activityName": "Mapper",
+        "activityGroup": "Common",
+        "activityType": "SIMPLE",
+        "name": "Mapper",
+        "targetSchema": "QLabghiXxsnFbLVgJmOch",
+        "sourceSchemas": [
+          "DqAMxduybKdHZZMKfCWqy"
+        ]
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "id": "cMwjOcaEHoOwwRwudjizF",
+      "from": "DqAMxduybKdHZZMKfCWqy",
+      "to": "WumjfszIZOMmYlBIbHIFJ",
+      "handleMap": {
+        "source": "DqAMxduybKdHZZMKfCWqy_1",
+        "target": "WumjfszIZOMmYlBIbHIFJ_1"
+      },
+      "name": "",
+      "description": "",
+      "type": "DEFAULT",
+      "lineType": "step",
+      "lineColor": "#8c8c8c"
+    },
+    {
+      "id": "MqPyenUsfNXtLxNmaRDXh",
+      "from": "WumjfszIZOMmYlBIbHIFJ",
+      "to": "FHumdFONeeuPVcwbHHkin",
+      "handleMap": {
+        "source": "WumjfszIZOMmYlBIbHIFJ_2",
+        "target": "FHumdFONeeuPVcwbHHkin_1"
+      },
+      "name": "",
+      "description": "",
+      "type": "DEFAULT",
+      "lineType": "step",
+      "lineColor": "#8c8c8c"
+    }
+  ],
+  "diagram": {
+    "DqAMxduybKdHZZMKfCWqy": {
+      "x": 16,
+      "y": 48,
+      "handles": [
+        {
+          "type": "source",
+          "position": "right",
+          "id": "DqAMxduybKdHZZMKfCWqy_1"
+        }
+      ],
+      "sourcePosition": "right",
+      "targetPosition": null
+    },
+    "FHumdFONeeuPVcwbHHkin": {
+      "x": 512,
+      "y": 48,
+      "handles": [
+        {
+          "type": "source",
+          "position": "left",
+          "id": "FHumdFONeeuPVcwbHHkin_1"
+        }
+      ],
+      "sourcePosition": null,
+      "targetPosition": "left"
+    },
+    "WumjfszIZOMmYlBIbHIFJ": {
+      "x": 240,
+      "y": 48,
+      "handles": [
+        {
+          "type": "target",
+          "position": "left",
+          "id": "WumjfszIZOMmYlBIbHIFJ_1"
+        },
+        {
+          "type": "source",
+          "position": "right",
+          "id": "WumjfszIZOMmYlBIbHIFJ_2"
+        }
+      ],
+      "sourcePosition": "right",
+      "targetPosition": "left"
+    }
+  },
+  "notes": [],
+  "mappings": {
+    "WumjfszIZOMmYlBIbHIFJ": {
+      "metaInfo": {
+        "id": "WumjfszIZOMmYlBIbHIFJ",
+        "versionInfo": {
+          "version": "1.0.0"
+        },
+        "name": "Mapper",
+        "description": ""
+      },
+      "mappings": {
+        "Mapper": {
+          "userId": "$.ReceiveMessage.body.userId",
+          "userName": "$.ReceiveMessage.body.userName",
+          "userEmail": "$.ReceiveMessage.body.userEmail"
+        }
+      },
+      "attributes": {}
+    },
+    "FHumdFONeeuPVcwbHHkin": {
+      "metaInfo": {
+        "id": "FHumdFONeeuPVcwbHHkin",
+        "versionInfo": {
+          "version": "1.0.0"
+        },
+        "name": "End",
+        "description": ""
+      },
+      "mappings": {
+        "End": {
+          "userId": "$.Mapper.userId",
+          "userName": "$.Mapper.userName",
+          "userEmail": "$.Mapper.userEmail"
+        }
+      },
+      "attributes": {}
+    }
+  },
+  "config": {
+    "name": "Receive Message"
+  },
+  "workflowName": "Receive Message"
+}
